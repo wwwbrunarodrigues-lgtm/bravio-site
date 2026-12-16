@@ -79,6 +79,7 @@
     { id: "c4", cat: "combo", n: 4, nome: "Combo Smash Duplo", preco: 49.99, img: "c4", desc: "Smash burger duplo com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c5", cat: "combo", n: 5, nome: "Combo Alto Audacioso", preco: 59.99, img: "c5", desc: "Hambúrguer Alto Audacioso com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c6", cat: "combo", n: 6, nome: "Combo Tenebroso", preco: 72.99, img: "c6", tag: "4 smashs", desc: "Hambúrguer com 4 smashs, fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c7", cat: "combo", n: 7, nome: "Combo Alto Colossal", preco: 66.99, img: "h5", tag: "200g de carne", desc: "Burguer Alto Colossal (200g de carne) com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
 
     { id: "h1", cat: "hamburguer", nome: "Smash Burguer Salad", preco: 36.99, img: "h1", desc: "Pão brioche, 2 carnes smash 70g (140g), queijo cheddar, alface, tomate, cebola roxa e molho especial da casa.", op: LANCHE },
     { id: "h2", cat: "hamburguer", nome: "Smash Burguer Duplo", preco: 31.99, img: "h2", desc: "Pão brioche, 2 carnes smash 70g (140g), bacon em tiras e molho especial da casa.", op: LANCHE },
