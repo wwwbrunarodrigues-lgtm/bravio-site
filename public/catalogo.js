@@ -113,6 +113,38 @@
     const gratis = CONFIG.freteGratisAcima > 0 && subtotal >= CONFIG.freteGratisAcima;
     return { atende: true, km: r2(km), taxa: gratis ? 0 : faixa.taxa, gratis };
   }
+  /* ---------- CUPOM (preço especial por item, só dentro do período) ----------
+     Horário de Brasília. Para criar outro cupom, copie o bloco e troque código, datas e preços.
+     Itens que não estão em "precos" ficam com o preço normal. */
+  const CUPONS = {
+    BRAVIO: {
+      inicio: "2026-12-16T18:00:00-03:00",
+      fim: "2026-12-18T06:00:00-03:00",
+      texto: "Válido até 18/12 às 6h",
+      precos: {
+        c1: 29.99, c2: 30.99, c3: 31.99, c4: 37.99, c5: 38.99, c6: 50.99, c7: 51.99,
+        h1: 24.99, h2: 26.99, h3: 27.99, h4: 38.99, h5: 41.99,
+        t1: 19.99, t2: 20.99, t3: 21.99,
+        p2: 17.99
+      }
+    }
+  };
+  function cupomInfo(cod, t) {
+    const k = String(cod || "").trim().toUpperCase();
+    if (!k) return null;
+    const c = CUPONS[k];
+    if (!c) return { valido: false, codigo: k, erro: "Cupom não encontrado." };
+    const now = t || Date.now();
+    if (now < Date.parse(c.inicio)) return { valido: false, codigo: k, erro: "Este cupom ainda não começou. " + c.texto + "." };
+    if (now > Date.parse(c.fim)) return { valido: false, codigo: k, erro: "Este cupom expirou. " + c.texto + "." };
+    return { valido: true, codigo: k, texto: c.texto, precos: c.precos };
+  }
+  // primeiro cupom valendo agora (para a faixa e os preços riscados no cardápio)
+  function cupomVigente(t) {
+    for (const k of Object.keys(CUPONS)) { const ci = cupomInfo(k, t); if (ci && ci.valido) return ci; }
+    return null;
+  }
+
   // item do carrinho: { id, qty, sel: [[indices do grupo 0], [indices do grupo 1], ...], obs }
   function precificar(item) {
     const p = PRODUTOS.find(x => x.id === item.id);
@@ -129,8 +161,12 @@
         opts.push({ g: g.nome, v: idx.map(i => g.itens[i].n) });
       }
     });
-    const unit = r2(p.preco + extra);
-    return { id: p.id, nome: p.nome, img: p.img, qty, unit, total: r2(unit * qty), opts, obs: String(item.obs || "").slice(0, 140) };
+    const cp = item.cupom ? cupomInfo(item.cupom) : null;
+    const comCupom = !!(cp && cp.valido && cp.precos[p.id] != null && cp.precos[p.id] < p.preco);
+    if (comCupom) opts.push({ g: "Cupom", v: [cp.codigo] });
+    const unit = r2((comCupom ? cp.precos[p.id] : p.preco) + extra);
+    const de = comCupom ? r2(p.preco + extra) : unit;
+    return { id: p.id, nome: p.nome, img: p.img, qty, unit, total: r2(unit * qty), de: r2(de * qty), opts, obs: String(item.obs || "").slice(0, 140) };
   }
 
   /* ---------- horário de funcionamento ---------- */
@@ -168,7 +204,7 @@
     return h;
   }
 
-  const API = { CONFIG, CATS, PRODUTOS, distanciaKm, taxaPorKm, precificar, r2, statusHorario, statusLoja };
+  const API = { CONFIG, CATS, PRODUTOS, distanciaKm, taxaPorKm, precificar, cupomInfo, cupomVigente, r2, statusHorario, statusLoja };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.CATALOGO = API;
 })(typeof window !== "undefined" ? window : globalThis);
