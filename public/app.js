@@ -1,6 +1,7 @@
 /* Bravio Food House — cardápio, sacola e checkout */
 (function () {
-const { CONFIG, CATS, PRODUTOS, precificar, taxaPorKm, r2 } = window.CATALOGO;
+const { CONFIG, CATS, PRODUTOS, precificar, cupomInfo, cupomVigente, taxaPorKm, r2 } = window.CATALOGO;
+const promo = cupomVigente();
 const IMG = k => "img/" + k + ".jpg";
 
 /* ---------- utilidades ---------- */
@@ -33,6 +34,9 @@ if (CONFIG.metaPixelId) {
 let cart = store.get("bravio_cart2", []).filter(i => { try { precificar(i); return true; } catch (e) { return false; } });
 let cliente = Object.assign({ nome: "", fone: "", cep: "", rua: "", num: "", comp: "", bairro: "", ref: "", pagModo: CONFIG.pagamentoOnline ? "pix" : "entrega", pag: "Pix", troco: "", obs: "" }, store.get("bravio_cliente2", {}));
 let frete = null;     // { km, taxa, atende, lat, lng, gratis }
+let cupom = "";
+try { cupom = String(new URLSearchParams(location.search).get("cupom") || store.get("bravio_cupom", "") || "").trim().toUpperCase(); } catch (e) {}
+{ const ci = cupomInfo(cupom); if (!ci || !ci.valido) cupom = ""; store.set("bravio_cupom", cupom); }
 let gps = null;       // { lat, lng } se o cliente usou a localização
 let step = 1;
 const ehRet = () => CONFIG.retirada !== false && cliente.modo === "retirada";
@@ -79,7 +83,8 @@ async function atualizarLoja() {
   catch (e) { loja = window.CATALOGO.statusHorario(); }
   aplicarLoja();
 }
-const linhas = () => cart.map(i => ({ ...precificar(i), key: i.key }));
+const linhas = () => cart.map(i => ({ ...precificar({ ...i, cupom }), key: i.key }));
+const descontoCupom = () => r2(linhas().reduce((s, i) => s + (i.de - i.total), 0));
 const subtotal = () => r2(linhas().reduce((s, i) => s + i.total, 0));
 const saveCli = () => store.set("bravio_cliente2", cliente);
 
@@ -95,7 +100,9 @@ function card(p) {
     <div class="item-body">
       <div class="item-name">${esc(p.nome)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</div>
       <div class="item-desc">${esc(p.desc)}</div>
-      <div class="item-price">${p.aPartir ? "<small>a partir de</small>" : ""}${brl(p.preco)}</div>
+      ${promo && promo.precos[p.id] != null && promo.precos[p.id] < p.preco
+        ? `<div class="cp-tag">🏷️ Com cupom ${esc(promo.codigo)}</div><div class="item-price">${p.aPartir ? "<small>a partir de</small>" : ""}<s class="cp-de">${brl(p.preco)}</s>${brl(promo.precos[p.id])}</div>`
+        : `<div class="item-price">${p.aPartir ? "<small>a partir de</small>" : ""}${brl(p.preco)}</div>`}
     </div></button>`;
 }
 function renderMenu() {
@@ -123,6 +130,30 @@ function renderMenu() {
   $("#cats").innerHTML = vis.map(c => `<button class="cat" type="button" data-c="${c.id}">${esc(c.nome)}</button>`).join("");
   spy();
 }
+function renderCupomBanner() {
+  let el = $("#cupomBanner");
+  if (!promo) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.id = "cupomBanner"; $("#menu").before(el); }
+  const ok = cupom === promo.codigo;
+  el.innerHTML = `<div class="cp-b-t"><b>🏷️ CUPOM ${esc(promo.codigo)}</b><span>Preço especial em lanches e combos. ${esc(promo.texto)}.</span></div>
+    ${ok ? `<span class="cp-ok">✓ Cupom aplicado</span>` : `<button type="button" class="primary cp-btn" id="pegarCupom">Pegar cupom</button>`}`;
+  const b = $("#pegarCupom"); if (b) b.onclick = () => aplicarCupom(promo.codigo);
+}
+function aplicarCupom(cod, silencioso) {
+  cupom = cod; store.set("bravio_cupom", cupom); renderCupomBanner(); renderBar();
+  if (!silencioso) toast("Cupom " + cod + " aplicado! O desconto já entra na sacola.");
+}
+{ const st = document.createElement("style"); st.textContent = `
+#cupomBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 6px;padding:14px 16px;border-radius:12px;border:2px dashed var(--gold);background:var(--surface)}
+#cupomBanner .cp-b-t{display:flex;flex-direction:column;gap:3px}
+#cupomBanner b{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--gold)}
+#cupomBanner span{font-size:13.5px;color:var(--muted)}
+#cupomBanner .cp-btn{flex:0 0 auto;width:auto;padding:10px 22px;gap:0}
+#cupomBanner .cp-ok{color:var(--gold);font-weight:700;font-size:14.5px}
+.cp-tag{align-self:flex-start;margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--gold);color:#111;padding:2px 7px;border-radius:5px}
+.cp-de{font-family:var(--body);font-size:14px;color:var(--muted);margin-right:7px;letter-spacing:0}`;
+  document.head.appendChild(st); }
+renderCupomBanner();
 $("#search").addEventListener("input", renderMenu);
 $("#menu").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) openProduct(b.dataset.p); });
 $("#cats").addEventListener("click", e => {
@@ -164,7 +195,8 @@ function updateProduct() {
   });
   const extra = selIdx().reduce((s, idx, gi) => s + idx.reduce((a, i) => a + (current.op[gi].itens[i].p || 0), 0), 0);
   $("#pQty").textContent = pQty;
-  $("#pTotal").textContent = brl((current.preco + extra) * pQty);
+  const base = promo && promo.precos[current.id] != null && promo.precos[current.id] < current.preco ? promo.precos[current.id] : current.preco;
+  $("#pTotal").textContent = brl((base + extra) * pQty);
 }
 $("#pBody").addEventListener("change", e => { e.target.closest("fieldset")?.classList.remove("bad"); updateProduct(); });
 $("#pMinus").onclick = () => { if (pQty > 1) { pQty--; updateProduct(); } };
@@ -179,7 +211,9 @@ $("#pAdd").onclick = () => {
   if (ex) ex.qty += pQty; else cart.push({ key, id: current.id, qty: pQty, sel, obs });
   const unit = precificar({ id: current.id, qty: 1, sel }).unit;
   px("AddToCart", { content_ids: [current.id], content_name: current.nome, value: unit * pQty, currency: "BRL" });
-  saveCart(); hide("#prodOv"); toast(`${pQty}× ${current.nome} na sacola`); evento("sacola");
+  const autoCupom = promo && cupom !== promo.codigo && promo.precos[current.id] != null;
+  if (autoCupom) aplicarCupom(promo.codigo, true);
+  saveCart(); hide("#prodOv"); toast(autoCupom ? `${pQty}× ${current.nome} na sacola · cupom ${promo.codigo} aplicado` : `${pQty}× ${current.nome} na sacola`); evento("sacola");
 };
 
 /* ---------- sacola ---------- */
@@ -218,12 +252,24 @@ function stepSacola() {
     <div class="ci-r"><span>${brl(i.total)}</span>
       <div class="stepper"><button type="button" data-dec="${ix}" aria-label="${i.qty > 1 ? "Diminuir" : "Remover"}">${i.qty > 1 ? "−" : "×"}</button><output>${i.qty}</output><button type="button" data-inc="${ix}" aria-label="Aumentar">+</button></div></div></div>`).join("") + `
     <button class="ghost" type="button" data-close style="margin-top:12px;width:100%">+ Adicionar mais itens</button>
-    <div class="totals"><div class="t"><span>Subtotal</span><span>${brl(st)}</span></div>
+    <div style="margin-top:14px"><label class="fl" for="cupomIn">Cupom de desconto</label>
+      <div style="display:flex;gap:8px"><input class="in" id="cupomIn" placeholder="Digite o cupom" autocomplete="off" autocapitalize="characters" value="${esc(cupom)}" style="flex:1"><button class="ghost" type="button" id="cupomBtn">${cupom ? "Remover" : "Aplicar"}</button></div>
+      ${cupom ? `<div class="hint" style="color:var(--gold)">Cupom ${esc(cupom)} aplicado. ${esc((cupomInfo(cupom) || {}).texto || "")}.</div>` : ""}
+      <div class="err" id="cupomErr" hidden></div></div>
+    <div class="totals">${descontoCupom() > 0 ? `<div class="muted"><span>Sem cupom</span><span>${brl(r2(st + descontoCupom()))}</span></div><div><span>Desconto do cupom ${esc(cupom)}</span><span>− ${brl(descontoCupom())}</span></div>` : ""}<div class="t"><span>Subtotal</span><span>${brl(st)}</span></div>
     ${gratisFalta ? `<div class="muted"><span>Faltam ${brl(gratisFalta)} para frete grátis</span></div>` : ""}</div>
     ${falta ? `<div class="err">Pedido mínimo de ${brl(CONFIG.pedidoMinimo)}. Faltam ${brl(falta)}.</div>` : ""}
     ${loja.aberto ? "" : `<div class="frete bad" style="margin-top:14px"><div><b>${esc(textoLoja())}</b><span>Sua sacola fica salva neste aparelho. Volte no horário de funcionamento para finalizar.<br>${esc(CONFIG.horarioTexto || "")}</span></div></div>`}`;
   $("#cFoot").innerHTML = `<button class="primary" type="button" id="toEntrega" ${falta || !loja.aberto ? "disabled" : ""}><span>${loja.aberto ? "Continuar" : "Loja fechada"}</span><span>${loja.aberto ? "→" : ""}</span></button>`;
   $("#toEntrega").onclick = () => goto(2);
+  $("#cupomBtn").onclick = () => {
+    if (cupom) { cupom = ""; store.set("bravio_cupom", ""); renderCupomBanner(); renderBar(); return renderCheckout(); }
+    const ci = cupomInfo($("#cupomIn").value);
+    const er = $("#cupomErr");
+    if (!ci) { er.hidden = false; er.textContent = "Digite o cupom."; return; }
+    if (!ci.valido) { er.hidden = false; er.textContent = ci.erro; return; }
+    cupom = ci.codigo; store.set("bravio_cupom", cupom); toast("Cupom " + cupom + " aplicado"); renderCupomBanner(); renderBar(); renderCheckout();
+  };
 }
 
 /* 2. entrega */
@@ -383,6 +429,7 @@ function stepRevisao() {
     <div class="rev-b"><h5>Pagamento</h5><p>${pix ? "Pix agora, pelo site" : online ? "Cartão agora, pelo site" : (ehRet() ? "Na retirada · " : "Na entrega · ") + esc(c.pag) + (c.pag === "Dinheiro" ? (c.troco ? " · troco para " + brl(parseFloat(String(c.troco).replace(",", "."))) : " · sem troco") : "")}</p><button class="link" type="button" data-go="3">Alterar</button></div>
     <div class="totals">
       <div><span>Produtos</span><span>${brl(subtotal())}</span></div>
+      ${descontoCupom() > 0 ? `<div class="muted"><span>Cupom ${esc(cupom)} (já descontado)</span><span>− ${brl(descontoCupom())}</span></div>` : ""}
       ${ehRet() ? `<div><span>Retirada no local</span><span>Sem taxa</span></div>` : `<div><span>Entrega (${String(frete.km).replace(".", ",")} km)</span><span>${frete.gratis ? "Grátis" : brl(frete.taxa)}</span></div>`}
       <div class="t"><span>Total</span><span>${brl(totalPedido())}</span></div>
     </div>
@@ -437,7 +484,7 @@ async function telaCartao() {
       onSubmit: (formData) => new Promise(async (resolve, reject) => {
         mostrarErros([]);
         const body = {
-          itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs })),
+          itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs, cupom })),
           cliente: { nome: cliente.nome, fone: cliente.fone, rua: cliente.rua, numero: cliente.num, comp: cliente.comp, bairro: cliente.bairro, ref: cliente.ref, obs: cliente.obs },
           entrega: { lat: frete.lat, lng: frete.lng }, retirada: ehRet(),
           cartao: formData
@@ -465,7 +512,7 @@ async function pagarPix() {
   const btn = $("#payBtn"); btn.disabled = true; btn.firstElementChild.textContent = "Gerando Pix…";
   px("InitiateCheckout", { value: totalPedido(), currency: "BRL", num_items: cart.length });
   const body = {
-    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs })),
+    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs, cupom })),
     cliente: { nome: cliente.nome, fone: cliente.fone, rua: cliente.rua, numero: cliente.num, comp: cliente.comp, bairro: cliente.bairro, ref: cliente.ref, obs: cliente.obs },
     entrega: { lat: frete.lat, lng: frete.lng }, retirada: ehRet(),
     email: cliente.email
@@ -535,7 +582,7 @@ async function pagarOnline() {
   const btn = $("#payBtn"); btn.disabled = true; btn.firstElementChild.textContent = "Abrindo pagamento…";
   px("InitiateCheckout", { value: totalPedido(), currency: "BRL", num_items: cart.length });
   const body = {
-    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs })),
+    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs, cupom })),
     cliente: { nome: cliente.nome, fone: cliente.fone, rua: cliente.rua, numero: cliente.num, comp: cliente.comp, bairro: cliente.bairro, ref: cliente.ref, obs: cliente.obs },
     entrega: { lat: frete.lat, lng: frete.lng }, retirada: ehRet()
   };
@@ -557,6 +604,7 @@ function mensagem(pago, reg) {
   L.forEach(i => { M.push(`*${i.qty}x ${i.nome}* · ${brl(i.total)}`); optText(i).forEach(t => M.push(`   - ${t}`)); });
   M.push("");
   M.push(`Produtos: ${brl(st)}`);
+  if (descontoCupom() > 0) M.push(`*Cupom ${cupom}:* desconto de ${brl(descontoCupom())} (já incluído)`);
   M.push(ehRet() ? "*RETIRADA NO LOCAL* (sem taxa)" : `Entrega (${String(frete.km).replace(".", ",")} km): ${frete.gratis ? "grátis" : brl(frete.taxa)}`);
   M.push(`*Total: ${brl(r2(st + frete.taxa))}*`);
   M.push("");
@@ -583,7 +631,7 @@ const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponen
 let ultimoErro = "";
 async function registrarPedido(pago) {
   const body = {
-    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs })),
+    itens: cart.map(i => ({ id: i.id, qty: i.qty, sel: i.sel, obs: i.obs, cupom })),
     cliente: { nome: cliente.nome, fone: cliente.fone, rua: cliente.rua, numero: cliente.num, comp: cliente.comp, bairro: cliente.bairro, ref: cliente.ref, obs: cliente.obs },
     cep: cliente.cep,
     entrega: { lat: frete.lat, lng: frete.lng }, retirada: ehRet(),
