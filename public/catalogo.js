@@ -73,24 +73,24 @@
   ];
 
   const PRODUTOS = [
-    { id: "c1", cat: "combo", n: 1, nome: "Combo X Salada", preco: 43.99, img: "c1", desc: "X Salada suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c2", cat: "combo", n: 2, nome: "Combo X Egg", preco: 48.99, img: "c2", desc: "X Egg suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c3", cat: "combo", n: 3, nome: "Combo X Bacon", preco: 48.99, img: "c3", desc: "X Bacon suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c4", cat: "combo", n: 4, nome: "Combo Smash Duplo", preco: 49.99, img: "c4", desc: "Smash burger duplo com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c5", cat: "combo", n: 5, nome: "Combo Alto Audacioso", preco: 56.99, img: "c5", desc: "Hambúrguer Alto Audacioso com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c6", cat: "combo", n: 6, nome: "Combo Tenebroso", preco: 72.99, img: "c6", tag: "4 smashs", desc: "Hambúrguer com 4 smashs, fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c7", cat: "combo", n: 7, nome: "Combo Alto Colossal", preco: 61.99, img: "h5", tag: "200g de carne", desc: "Burguer Alto Colossal (200g de carne) com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c1", cat: "combo", n: 1, nome: "Combo X Salada", preco: 39.90, img: "c1", desc: "X Salada suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c2", cat: "combo", n: 2, nome: "Combo X Egg", preco: 42.90, img: "c2", desc: "X Egg suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c3", cat: "combo", n: 3, nome: "Combo X Bacon", preco: 42.90, img: "c3", desc: "X Bacon suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c4", cat: "combo", n: 4, nome: "Combo Smash Duplo", preco: 45.90, img: "c4", desc: "Smash burger duplo com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c5", cat: "combo", n: 5, nome: "Combo Alto Audacioso", preco: 49.90, img: "c5", desc: "Hambúrguer Alto Audacioso com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c6", cat: "combo", n: 6, nome: "Combo Tenebroso", preco: 64.90, img: "c6", tag: "4 smashs", desc: "Hambúrguer com 4 smashs, fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c7", cat: "combo", n: 7, nome: "Combo Alto Colossal", preco: 52.90, img: "h5", tag: "200g de carne", desc: "Burguer Alto Colossal (200g de carne) com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
 
-    { id: "h1", cat: "hamburguer", nome: "Smash Burguer Salad", preco: 31.99, img: "h1", desc: "Pão brioche, 2 carnes smash 70g (140g), queijo cheddar, alface, tomate, cebola roxa e molho especial da casa.", op: LANCHE },
-    { id: "h2", cat: "hamburguer", nome: "Smash Burguer Duplo", preco: 31.99, img: "h2", desc: "Pão brioche, 2 carnes smash 70g (140g), bacon em tiras e molho especial da casa.", op: LANCHE },
-    { id: "h3", cat: "hamburguer", nome: "Burguer Alto Audacioso", preco: 37.99, img: "h3", desc: "Carne bovina 140g, queijo cheddar, Doritos, picles, cebola roxa, molho especial e pão brioche.", op: LANCHE },
-    { id: "h4", cat: "hamburguer", nome: "Smash Burguer Tenebroso", preco: 54.99, img: "h4", tag: "280g de carne", desc: "Pão brioche, bacon em tiras, cebola roxa, molho barbecue, 4 tiras de queijo cheddar e 4 carnes smash de 70g cada (280g).", op: LANCHE },
+    { id: "h1", cat: "hamburguer", nome: "Smash Burguer Salad", preco: 27.90, img: "h1", desc: "Pão brioche, 2 carnes smash 70g (140g), queijo cheddar, alface, tomate, cebola roxa e molho especial da casa.", op: LANCHE },
+    { id: "h2", cat: "hamburguer", nome: "Smash Burguer Duplo", preco: 29.90, img: "h2", desc: "Pão brioche, 2 carnes smash 70g (140g), bacon em tiras e molho especial da casa.", op: LANCHE },
+    { id: "h3", cat: "hamburguer", nome: "Burguer Alto Audacioso", preco: 32.90, img: "h3", desc: "Carne bovina 140g, queijo cheddar, Doritos, picles, cebola roxa, molho especial e pão brioche.", op: LANCHE },
+    { id: "h4", cat: "hamburguer", nome: "Smash Burguer Tenebroso", preco: 48.90, img: "h4", tag: "280g de carne", desc: "Pão brioche, bacon em tiras, cebola roxa, molho barbecue, 4 tiras de queijo cheddar e 4 carnes smash de 70g cada (280g).", op: LANCHE },
 
-    { id: "h5", cat: "hamburguer", nome: "Burguer Alto Colossal", preco: 48.99, img: "h5", tag: "200g de carne", desc: "Pão brioche macio e levemente amanteigado, molho verde especial da casa, alface crocante, tomate fresco, cebola roxa fatiada, picles agridoce, hambúrguer de 200g, queijo cheddar e muçarela derretidos, bacon crocante e 2 anéis de cebola empanados e dourados.", op: LANCHE },
+    { id: "h5", cat: "hamburguer", nome: "Burguer Alto Colossal", preco: 37.90, img: "h5", tag: "200g de carne", desc: "Pão brioche macio e levemente amanteigado, molho verde especial da casa, alface crocante, tomate fresco, cebola roxa fatiada, picles agridoce, hambúrguer de 200g, queijo cheddar e muçarela derretidos, bacon crocante e 2 anéis de cebola empanados e dourados.", op: LANCHE },
 
-    { id: "t1", cat: "tradicional", nome: "X Salada do Rocha", preco: 24.99, img: "t1", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, presunto e queijo muçarela.", op: LANCHE },
-    { id: "t2", cat: "tradicional", nome: "X Egg", preco: 28.99, img: "t2", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, ovo frito, presunto e queijo muçarela.", op: LANCHE },
-    { id: "t3", cat: "tradicional", nome: "X Bacon do Rocha", preco: 28.99, img: "t3", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, bacon, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t1", cat: "tradicional", nome: "X Salada do Rocha", preco: 22.90, img: "t1", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t2", cat: "tradicional", nome: "X Egg", preco: 25.90, img: "t2", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, ovo frito, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t3", cat: "tradicional", nome: "X Bacon do Rocha", preco: 25.90, img: "t3", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, bacon, presunto e queijo muçarela.", op: LANCHE },
 
     { id: "p1", cat: "porcao", nome: "Batata frita", preco: 10.99, img: "fries", aPartir: true, desc: "Batatas fritas crocantes. Escolha o tamanho: 100g, 150g, 200g ou 250g.", op: [
       { id: "tam", nome: "Tamanho", tipo: "um", obrig: true, padrao: 0, itens: [{ n: "100g" }, { n: "150g", p: 4 }, { n: "200g", p: 8 }, { n: "250g", p: 12 }] }, MOLHO] },
