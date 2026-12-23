@@ -73,18 +73,18 @@
   ];
 
   const PRODUTOS = [
+    { id: "c4", cat: "combo", n: 4, nome: "Combo Smash Duplo", preco: 45.90, img: "c4", tag: "🔥 Mais pedido", desc: "Smash burger duplo com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
+    { id: "c6", cat: "combo", n: 6, nome: "Combo Tenebroso", preco: 64.90, img: "c6", tag: "🔥 Mais pedido · 4 smashs", desc: "Hambúrguer com 4 smashs, fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c1", cat: "combo", n: 1, nome: "Combo X Salada", preco: 39.90, img: "c1", desc: "X Salada suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c2", cat: "combo", n: 2, nome: "Combo X Egg", preco: 42.90, img: "c2", desc: "X Egg suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c3", cat: "combo", n: 3, nome: "Combo X Bacon", preco: 42.90, img: "c3", desc: "X Bacon suculento com batatas fritas crocantes e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c4", cat: "combo", n: 4, nome: "Combo Smash Duplo", preco: 45.90, img: "c4", desc: "Smash burger duplo com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c5", cat: "combo", n: 5, nome: "Combo Alto Audacioso", preco: 49.90, img: "c5", desc: "Hambúrguer Alto Audacioso com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
-    { id: "c6", cat: "combo", n: 6, nome: "Combo Tenebroso", preco: 64.90, img: "c6", tag: "4 smashs", desc: "Hambúrguer com 4 smashs, fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
     { id: "c7", cat: "combo", n: 7, nome: "Combo Alto Colossal", preco: 52.90, img: "h5", tag: "200g de carne", desc: "Burguer Alto Colossal (200g de carne) com fritas e refrigerante 200 ml à sua escolha.", op: COMBO },
 
+    { id: "h2", cat: "hamburguer", nome: "Smash Burguer Duplo", preco: 29.90, img: "h2", tag: "🔥 Mais pedido", desc: "Pão brioche, 2 carnes smash 70g (140g), bacon em tiras e molho especial da casa.", op: LANCHE },
+    { id: "h4", cat: "hamburguer", nome: "Smash Burguer Tenebroso", preco: 48.90, img: "h4", tag: "🔥 Mais pedido · 280g", desc: "Pão brioche, bacon em tiras, cebola roxa, molho barbecue, 4 tiras de queijo cheddar e 4 carnes smash de 70g cada (280g).", op: LANCHE },
     { id: "h1", cat: "hamburguer", nome: "Smash Burguer Salad", preco: 27.90, img: "h1", desc: "Pão brioche, 2 carnes smash 70g (140g), queijo cheddar, alface, tomate, cebola roxa e molho especial da casa.", op: LANCHE },
-    { id: "h2", cat: "hamburguer", nome: "Smash Burguer Duplo", preco: 29.90, img: "h2", desc: "Pão brioche, 2 carnes smash 70g (140g), bacon em tiras e molho especial da casa.", op: LANCHE },
     { id: "h3", cat: "hamburguer", nome: "Burguer Alto Audacioso", preco: 32.90, img: "h3", desc: "Carne bovina 140g, queijo cheddar, Doritos, picles, cebola roxa, molho especial e pão brioche.", op: LANCHE },
-    { id: "h4", cat: "hamburguer", nome: "Smash Burguer Tenebroso", preco: 48.90, img: "h4", tag: "280g de carne", desc: "Pão brioche, bacon em tiras, cebola roxa, molho barbecue, 4 tiras de queijo cheddar e 4 carnes smash de 70g cada (280g).", op: LANCHE },
 
     { id: "h5", cat: "hamburguer", nome: "Burguer Alto Colossal", preco: 37.90, img: "h5", tag: "200g de carne", desc: "Pão brioche macio e levemente amanteigado, molho verde especial da casa, alface crocante, tomate fresco, cebola roxa fatiada, picles agridoce, hambúrguer de 200g, queijo cheddar e muçarela derretidos, bacon crocante e 2 anéis de cebola empanados e dourados.", op: LANCHE },
 
