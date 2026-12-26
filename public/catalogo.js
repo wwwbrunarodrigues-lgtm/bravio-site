@@ -97,6 +97,8 @@
     { id: "p2", cat: "porcao", nome: "Anéis de cebola", preco: 18.99, img: "rings", aPartir: true, desc: "Anéis de cebola supercrocantes. 8 ou 16 unidades.", op: [
       { id: "qtd", nome: "Quantidade", tipo: "um", obrig: true, padrao: 0, itens: [{ n: "8 unidades" }, { n: "16 unidades", p: 18.99 }] }, MOLHO] }
   ];
+  // Itens pausados (sem alface/tomate) — somem do cardápio e o servidor recusa. Para voltar, esvazie a lista: []
+  const PAUSADOS = ["h1", "h5", "t1", "t2", "t3", "c1", "c2", "c3", "c7"];
 
   /* ---------- regras compartilhadas (site e servidor usam as mesmas) ---------- */
   const r2 = v => Math.round(v * 100) / 100;
@@ -148,6 +150,7 @@
   function precificar(item) {
     const p = PRODUTOS.find(x => x.id === item.id);
     if (!p) throw new Error("Produto inválido: " + item.id);
+    if (PAUSADOS.includes(p.id)) throw new Error(p.nome + " está indisponível no momento");
     const qty = Math.max(1, Math.min(50, parseInt(item.qty, 10) || 1));
     let extra = 0; const opts = [];
     p.op.forEach((g, gi) => {
@@ -203,7 +206,7 @@
     return h;
   }
 
-  const API = { CONFIG, CATS, PRODUTOS, distanciaKm, taxaPorKm, precificar, cupomInfo, cupomVigente, r2, statusHorario, statusLoja };
+  const API = { CONFIG, CATS, PRODUTOS: PRODUTOS.filter(p => !PAUSADOS.includes(p.id)), distanciaKm, taxaPorKm, precificar, cupomInfo, cupomVigente, r2, statusHorario, statusLoja };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.CATALOGO = API;
 })(typeof window !== "undefined" ? window : globalThis);
