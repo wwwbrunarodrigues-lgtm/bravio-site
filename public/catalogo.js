@@ -68,7 +68,7 @@
   const CATS = [
     { id: "combo", nome: "Combos", brush: "gold", sub: "Lanche + batatas fritas crocantes + refrigerante 200 ml (Coca-Cola, Coca Zero, Guaraná ou Sprite).", frame: true },
     { id: "hamburguer", nome: "Hambúrgueres", sub: "Pão brioche e carnes smash de 70g prensadas na chapa." },
-    { id: "tradicional", nome: "Lanches Tradicionais", brush: "gold", sub: "Pão de hambúrguer, maionese, tomate, alface e hambúrguer de 90g." },
+    { id: "tradicional", nome: "Lanches Tradicionais", brush: "gold", sub: "Pão de hambúrguer, maionese, tomate, alface e hambúrguer de 70g." },
     { id: "porcao", nome: "Porções", sub: "" }
   ];
 
@@ -88,9 +88,9 @@
 
     { id: "h5", cat: "hamburguer", nome: "Burguer Alto Colossal", preco: 37.90, img: "h5", tag: "200g de carne", desc: "Pão brioche macio e levemente amanteigado, molho verde especial da casa, alface crocante, tomate fresco, cebola roxa fatiada, picles agridoce, hambúrguer de 200g, queijo cheddar e muçarela derretidos, bacon crocante e 2 anéis de cebola empanados e dourados.", op: LANCHE },
 
-    { id: "t1", cat: "tradicional", nome: "X Salada do Rocha", preco: 22.90, img: "t1", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, presunto e queijo muçarela.", op: LANCHE },
-    { id: "t2", cat: "tradicional", nome: "X Egg", preco: 25.90, img: "t2", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, ovo frito, presunto e queijo muçarela.", op: LANCHE },
-    { id: "t3", cat: "tradicional", nome: "X Bacon do Rocha", preco: 25.90, img: "t3", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 90g, bacon, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t1", cat: "tradicional", nome: "X Salada do Rocha", preco: 22.90, img: "t1", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 70g, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t2", cat: "tradicional", nome: "X Egg", preco: 25.90, img: "t2", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 70g, ovo frito, presunto e queijo muçarela.", op: LANCHE },
+    { id: "t3", cat: "tradicional", nome: "X Bacon do Rocha", preco: 25.90, img: "t3", desc: "Pão de hambúrguer, maionese, tomate, alface, hambúrguer 70g, bacon, presunto e queijo muçarela.", op: LANCHE },
 
     { id: "p1", cat: "porcao", nome: "Batata frita", preco: 10.99, img: "fries", aPartir: true, desc: "Batatas fritas crocantes. Escolha o tamanho: 100g, 150g, 200g ou 250g.", op: [
       { id: "tam", nome: "Tamanho", tipo: "um", obrig: true, padrao: 0, itens: [{ n: "100g" }, { n: "150g", p: 4 }, { n: "200g", p: 8 }, { n: "250g", p: 12 }] }, MOLHO] },
