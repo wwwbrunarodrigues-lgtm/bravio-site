@@ -98,7 +98,7 @@
       { id: "qtd", nome: "Quantidade", tipo: "um", obrig: true, padrao: 0, itens: [{ n: "8 unidades" }, { n: "16 unidades", p: 18.99 }] }, MOLHO] }
   ];
   // Itens pausados (sem alface/tomate) — somem do cardápio e o servidor recusa. Para voltar, esvazie a lista: []
-  const PAUSADOS = [];
+  const PAUSADOS = ["h5", "c7"];
 
   /* ---------- regras compartilhadas (site e servidor usam as mesmas) ---------- */
   const r2 = v => Math.round(v * 100) / 100;
